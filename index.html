@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroFlow | AI-Powered Productivity Assistant</title>
+    <meta name="description" content="Automate tasks, manage focus, and optimize your workflows with NeuroFlow, the ultimate AI productivity assistant.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-rocket"></i>
+        <span>Welcome! Your free trial is ready 🚀</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container container">
+            <div class="logo">
+                <i class="fa-solid fa-brain nav-logo-icon"></i>
+                <span>NeuroFlow</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+            </ul>
+            <div class="nav-cta" id="navCta">
+                <a href="#pricing" class="btn btn-outline">Log In</a>
+                <a href="#pricing" class="btn btn-primary cta-trigger">Try Free</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars" id="menuIcon"></i>
+            </button>
+        </div>
+        <!-- Mobile Dropdown -->
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#features" class="mobile-nav-link">Features</a>
+            <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+            <a href="#testimonials" class="mobile-nav-link">Testimonials</a>
+            <a href="#pricing" class="mobile-nav-link">Pricing</a>
+            <a href="#faq" class="mobile-nav-link">FAQ</a>
+            <a href="#pricing" class="btn btn-primary cta-trigger" style="margin-top: 12px;">Try Free →</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-bg-glow"></div>
+            <div class="hero-particles" id="heroParticles"></div>
+            <div class="container hero-container">
+                <div class="hero-content reveal">
+                    <div class="badge">🚀 NeuroFlow 2.0 is live</div>
+                    <h1 class="hero-title">
+                        <span id="typewriter-prefix">Stop wasting time on</span><br>
+                        <span class="gradient-text" id="typewriter-word">busywork.</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        The AI-powered productivity assistant that automates repetitive tasks, organizes your chaos, and guides you into deep, uninterrupted focus.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#pricing" class="btn btn-primary btn-lg cta-trigger">Start for Free</a>
+                        <a href="#how-it-works" class="btn btn-glass btn-lg"><i class="fa-solid fa-play"></i> See How It Works</a>
+                    </div>
+                    <p class="hero-trust">✓ No credit card required &nbsp;&nbsp; ✓ Free 14-day trial &nbsp;&nbsp; ✓ Cancel anytime</p>
+                </div>
+                <div class="hero-visual reveal">
+                    <div class="mockup-window">
+                        <div class="mockup-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="mockup-title">NeuroFlow AI</span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="ai-chat">
+                                <div class="msg bot"><i class="fa-solid fa-bolt"></i> Analyzing your calendar...</div>
+                                <div class="msg bot delay1"><i class="fa-solid fa-check"></i> 3 meetings rescheduled. You have 4 hours of deep work tomorrow.</div>
+                                <div class="msg bot delay2"><i class="fa-solid fa-brain"></i> Focus mode activates at 9 AM.</div>
+                            </div>
+                            <div class="task-ui">
+                                <div class="task-card done"><span class="task-check green"></span> Finalize Q3 Report ✓</div>
+                                <div class="task-card glow"><span class="task-check purple"></span> AI Reviewing Marketing Copy…</div>
+                                <div class="task-card"><span class="task-check"></span> Team standup prep</div>
+                            </div>
+                            <div class="focus-bar">
+                                <span>Focus Score</span>
+                                <div class="bar-track"><div class="bar-fill"></div></div>
+                                <span class="bar-val">92%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trusted By -->
+        <section class="trusted-by">
+            <div class="container">
+                <p class="trusted-label">Trusted by teams at</p>
+                <div class="logos-strip">
+                    <div class="logo-item">Google</div>
+                    <div class="logo-item">Stripe</div>
+                    <div class="logo-item">Notion</div>
+                    <div class="logo-item">Figma</div>
+                    <div class="logo-item">Linear</div>
+                    <div class="logo-item">Vercel</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features section-padding" id="features">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Your Workflow <span class="gradient-text">Superpowers</span></h2>
+                    <p class="section-desc">NeuroFlow blends seamlessly into your stack, using AI to do the heavy lifting so you don't have to.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card glass-card reveal">
+                        <div class="feature-icon purple-gradient"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>AI Task Prioritization</h3>
+                        <p>Our engine organizes your to-dos based on urgency, energy levels, and upcoming deadlines automatically.</p>
+                    </div>
+                    <div class="feature-card glass-card reveal">
+                        <div class="feature-icon cyan-gradient"><i class="fa-solid fa-compress"></i></div>
+                        <h3>Deep Focus Mode</h3>
+                        <p>One click blocks distractions, mutes notifications, and queues up your optimal focus playlist.</p>
+                    </div>
+                    <div class="feature-card glass-card reveal">
+                        <div class="feature-icon pink-gradient"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Smart Analytics</h3>
+                        <p>Understand when you're most productive and identify patterns that lead to burnout before they happen.</p>
+                    </div>
+                    <div class="feature-card glass-card reveal">
+                        <div class="feature-icon orange-gradient"><i class="fa-solid fa-layer-group"></i></div>
+                        <h3>Seamless Sync</h3>
+                        <p>Integrates instantly with Slack, Google Workspace, Notion, and Outlook in under 60 seconds.</p>
+                    </div>
+                    <div class="feature-card glass-card reveal">
+                        <div class="feature-icon blue-gradient"><i class="fa-solid fa-robot"></i></div>
+                        <h3>Automated Delegation</h3>
+                        <p>Let our AI draft emails, summarize long threads, and schedule your events automatically.</p>
+                    </div>
+                    <div class="feature-card glass-card reveal">
+                        <div class="feature-icon red-gradient"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Enterprise Security</h3>
+                        <p>Your data is encrypted end-to-end. We never use your private tasks to train our models.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works section-padding" id="how-it-works">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">From Chaos to <span class="gradient-text">Clarity</span></h2>
+                    <p class="section-desc">Three steps to transform how you work — forever.</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-step reveal">
+                        <div class="step-number">1</div>
+                        <div class="step-content glass-card">
+                            <h3>Connect Your Tools</h3>
+                            <p>Give NeuroFlow read access to your calendar and preferred task manager. Setup takes less than 60 seconds.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step reveal">
+                        <div class="step-number">2</div>
+                        <div class="step-content glass-card">
+                            <h3>AI Learns Your Patterns</h3>
+                            <p>The system analyzes your work habits securely to understand how much time you need for different types of work.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step reveal">
+                        <div class="step-number">3</div>
+                        <div class="step-content glass-card">
+                            <h3>Enter the Flow State</h3>
+                            <p>Wake up to a perfectly organized schedule, prioritized tasks, and protected blocks of time for deep work.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits / Stats -->
+        <section class="benefits section-padding" id="benefits">
+            <div class="container benefits-container">
+                <div class="benefits-visual reveal">
+                    <div class="stat-card glass-card">
+                        <h4 class="stat-value gradient-text" data-count="30" data-suffix="%+">0%</h4>
+                        <p class="stat-label">More free time recovered per week</p>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <h4 class="stat-value gradient-text" data-count="8" data-suffix="h">0h</h4>
+                        <p class="stat-label">Deep focus hours achieved weekly</p>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <h4 class="stat-value gradient-text" data-count="10" data-suffix="k+">0k+</h4>
+                        <p class="stat-label">Professionals using NeuroFlow daily</p>
+                    </div>
+                </div>
+                <div class="benefits-content reveal">
+                    <h2 class="section-title">Built for Output. <br>Designed for <span class="gradient-text">Peace.</span></h2>
+                    <p style="color: var(--text-secondary); font-size: 1.1rem; margin: 16px 0 32px">NeuroFlow doesn't just manage your tasks — it manages your cognitive load, so your brain can focus on what it does best.</p>
+                    <ul class="benefits-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Eliminate the anxiety of dropping the ball.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Stop spending hours organizing instead of executing.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Protect your energy and prevent burnout.</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Arrive at work knowing exactly what matters today.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials section-padding" id="testimonials">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Loved by <span class="gradient-text">Top Performers</span></h2>
+                    <p class="section-desc">Don't just take our word for it.</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card glass-card reveal">
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review">"I used to spend 2 hours a day just figuring out what to do next. NeuroFlow's AI just hand-delivers my most important work. It genuinely feels like magic."</p>
+                        <div class="user-info">
+                            <img src="https://i.pravatar.cc/100?img=33" alt="Sarah J." class="avatar">
+                            <div>
+                                <h4>Sarah Jenkins</h4>
+                                <span>Product Manager at TechCorp</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card glass-card reveal">
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review">"The deep focus feature has single-handedly saved me from burnout. Muting Slack and queueing my focus playlist gets me into the zone in minutes."</p>
+                        <div class="user-info">
+                            <img src="https://i.pravatar.cc/100?img=11" alt="Marcus T." class="avatar">
+                            <div>
+                                <h4>Marcus Thorne</h4>
+                                <span>Senior Developer at Stripe</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card glass-card reveal">
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review">"It feels like having an insanely competent executive assistant. The auto-rescheduling when I have a conflict is something I cannot live without now."</p>
+                        <div class="user-info">
+                            <img src="https://i.pravatar.cc/100?img=47" alt="Elena R." class="avatar">
+                            <div>
+                                <h4>Elena Rodriguez</h4>
+                                <span>Founder & CEO, LaunchBase</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing section-padding" id="pricing">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Simple, transparent <span class="gradient-text">pricing</span></h2>
+                    <p class="section-desc">Start for free. Upgrade when you're ready. Cancel anytime.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card glass-card reveal">
+                        <h3 class="plan-name">Basic</h3>
+                        <div class="plan-price">$0<span>/mo</span></div>
+                        <p class="plan-desc">For individuals organizing their day.</p>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Basic task management</li>
+                            <li><i class="fa-solid fa-check"></i> 1 Calendar sync</li>
+                            <li><i class="fa-solid fa-check"></i> Standard focus timer</li>
+                            <li class="disabled"><i class="fa-solid fa-xmark"></i> AI prioritization</li>
+                            <li class="disabled"><i class="fa-solid fa-xmark"></i> Automated delegation</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline btn-full cta-trigger">Get Started</a>
+                    </div>
+                    <div class="pricing-card glass-card pro-card reveal">
+                        <div class="popular-badge">⚡ Most Popular</div>
+                        <h3 class="plan-name">Pro Flow</h3>
+                        <div class="plan-price">$12<span>/mo</span></div>
+                        <p class="plan-desc">For professionals who need maximum output.</p>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-check"></i> Unlimited task management</li>
+                            <li><i class="fa-solid fa-check"></i> Unlimited Calendar syncs</li>
+                            <li><i class="fa-solid fa-check"></i> Advanced deep focus mode</li>
+                            <li><i class="fa-solid fa-check"></i> Full AI prioritization</li>
+                            <li><i class="fa-solid fa-check"></i> Automated email & meeting handling</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary btn-full cta-trigger" style="box-shadow: 0 0 30px rgba(139,92,246,0.4);">Start 14-Day Free Trial →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq section-padding" id="faq">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+                </div>
+                <div class="faq-list">
+                    <div class="faq-item glass-card reveal" id="faq-1">
+                        <button class="faq-question" data-target="faq-1">
+                            Is my data private and secure?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Absolutely. All your data is encrypted using AES-256 in transit and at rest. We operate on a zero-knowledge architecture — even our team cannot read your tasks or calendar events. We never train any model on your personal data.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass-card reveal" id="faq-2">
+                        <button class="faq-question" data-target="faq-2">
+                            What tools does NeuroFlow integrate with?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>NeuroFlow natively integrates with Google Calendar, Outlook, Notion, Todoist, Linear, Slack, Asana, and more. Our open API also allows you to connect any custom tool.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass-card reveal" id="faq-3">
+                        <button class="faq-question" data-target="faq-3">
+                            Can I cancel my Pro plan at any time?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. Cancel any time from your account dashboard with one click. You won't be charged again, and you'll retain Pro access until the end of your billing period. No questions asked.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item glass-card reveal" id="faq-4">
+                        <button class="faq-question" data-target="faq-4">
+                            How is NeuroFlow different from Notion or Todoist?
+                            <i class="fa-solid fa-chevron-down faq-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Notion and Todoist are storage and organization tools — you still have to do the thinking. NeuroFlow is an active AI agent that prioritizes, schedules, delegates, and protects your focus time for you. It's like having an executive assistant, not just another to-do list.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-banner section-padding" id="cta">
+            <div class="container">
+                <div class="cta-card glass-card reveal">
+                    <h2>Ready to reclaim your time?</h2>
+                    <p>Join 10,000+ professionals hitting their peak performance every day.</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-primary btn-lg cta-trigger">Get Started for Free →</a>
+                    </div>
+                    <p class="hero-trust" style="margin-top: 16px;">✓ No credit card required &nbsp;&nbsp; ✓ Free 14-day trial</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <i class="fa-solid fa-brain nav-logo-icon"></i>
+                    <span>NeuroFlow</span>
+                </div>
+                <p>Building the future of human output, one flow state at a time.</p>
+                <div class="social-links">
+                    <a href="https://twitter.com" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="https://github.com" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://linkedin.com" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Integrations</a>
+                    <a href="#">Changelog</a>
+                </div>
+                <div class="link-group">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="link-group">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Security</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NeuroFlow Inc. All rights reserved. Made with ❤️</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
